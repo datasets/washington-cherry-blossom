@@ -161,7 +161,7 @@
           {
             "name": "year",
             "type": "year",
-            "description": "Year. There was no festival in 1942 to 1946. The 2020 dates are the planned ones; live events were cancelled because of Covid-19."
+            "description": "Year. There was no festival in 1942 to 1946. The 2020 dates are the planned ones; most events were cancelled because of Covid-19."
           },
           {
             "name": "start_date",

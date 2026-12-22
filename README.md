@@ -18,7 +18,7 @@ Washington's cherry trees have reached peak bloom in March seven springs in a ro
 - Our averages use calendar dates, so 17 March counts the same in every year. `day_of_year` runs a day higher after February in leap years.
 - The change has not been steady. The 30-year average drifted later until 1985, to 6 April, before moving earlier. A straight line fitted by the US Environmental Protection Agency (EPA) to 1921-2024 gives a shift of about eight days.
 - These dates alone do not say why. EPA says ["winter and early spring temperatures are believed to play a key role"](https://www.epa.gov/system/files/documents/2024-05/cherry-blossoms_documentation.pdf), without naming a single main cause.
-- The 2020 festival dates are the planned ones. Live events were cancelled because of Covid-19 and the festival [went online](https://nationalcherryblossomfestival.org/wp-content/uploads/2020/09/NCBF_AnnualReview_2020_R01_Spreads-1.pdf).
+- The 2020 festival dates are the planned ones. The parade and most other events [were cancelled](https://wtop.com/things-to-do-in-dc/2020/03/fun-events-at-the-2020-national-cherry-blossom-festival/) because of Covid-19.
 - In 2017 a frost on 14-16 March killed about half of the blossoms. That year's date is for the ones that survived.
 
 ## Source and licence
