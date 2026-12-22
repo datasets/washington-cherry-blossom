@@ -1,0 +1,552 @@
+{
+  "name": "washington-cherry-blossom",
+  "title": "Washington DC Cherry Blossom Peak Bloom Dates",
+  "description": "Washington's cherry trees have peaked in March seven springs in a row, the longest run since records began in 1921. The date the Tidal Basin's Yoshino trees reached peak bloom every spring, with bud stages and National Cherry Blossom Festival dates.",
+  "keywords": [
+    "washington dc cherry blossom",
+    "cherry blossom peak bloom dates",
+    "cherry blossom peak bloom history",
+    "tidal basin cherry blossoms",
+    "national cherry blossom festival dates",
+    "when do the cherry blossoms bloom in dc",
+    "yoshino cherry bloom date",
+    "phenology"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "US public domain: National Park Service material is generally considered in the public domain; credit to the National Park Service is appreciated",
+      "path": "https://www.nps.gov/aboutus/disclaimer.htm"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Park Service, Bloom Watch (peak bloom and bud stages, 2004 onwards)",
+      "path": "https://www.nps.gov/subjects/cherryblossom/bloom-watch.htm"
+    },
+    {
+      "title": "National Park Service dates in US EPA, Climate Change Indicators: Cherry Blossom Bloom Dates in Washington, D.C., Figure 1 data, June 2024 (peak bloom 1921-2024, festival 1934-2024)",
+      "path": "https://www.epa.gov/system/files/other-files/2022-07/cherry-blossoms_fig-1.csv"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "maxLagDays": 420,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "peak-bloom": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 106
+        },
+        "bloom-stages": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 23
+        },
+        "festival-dates": {
+          "key": "year",
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 86
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "peak-bloom",
+      "path": "data/peak-bloom.csv",
+      "title": "Peak bloom date of Washington's Tidal Basin Yoshino cherry trees every spring since 1921",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "peak_bloom_date",
+            "type": "date",
+            "description": "The day when 70 percent of the Yoshino cherry blossoms around the Tidal Basin were open."
+          },
+          {
+            "name": "day_of_year",
+            "type": "integer",
+            "description": "The same date counted from 1 January as day 1. 1 April is day 91, or day 92 in a leap year."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "Anything unusual about that spring; blank otherwise."
+          }
+        ]
+      }
+    },
+    {
+      "name": "bloom-stages",
+      "path": "data/bloom-stages.csv",
+      "title": "Bud stages of the Yoshino cherry trees, from green buds to peak bloom, every spring since 2004",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "green_buds_date",
+            "type": "date",
+            "description": "The day when 70 percent of the buds had turned green, the first stage."
+          },
+          {
+            "name": "florets_visible_date",
+            "type": "date",
+            "description": "The day when florets were visible in 70 percent of the buds."
+          },
+          {
+            "name": "florets_extended_date",
+            "type": "date",
+            "description": "The day when florets were extending in 70 percent of the buds."
+          },
+          {
+            "name": "peduncle_elongation_date",
+            "type": "date",
+            "description": "The day when the flower stalks (peduncles) had lengthened in 70 percent of the buds."
+          },
+          {
+            "name": "puffy_white_date",
+            "type": "date",
+            "description": "The day when 70 percent of the blossoms were puffy and white, the last stage before peak bloom."
+          },
+          {
+            "name": "peak_bloom_date",
+            "type": "date",
+            "description": "The day when 70 percent of the blossoms were open."
+          },
+          {
+            "name": "days_green_buds_to_peak",
+            "type": "integer",
+            "description": "Days from green buds to peak bloom. Calculated by DataHub."
+          }
+        ]
+      }
+    },
+    {
+      "name": "festival-dates",
+      "path": "data/festival-dates.csv",
+      "title": "National Cherry Blossom Festival start and end dates, 1934 to 2024",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year. There was no festival in 1942 to 1946."
+          },
+          {
+            "name": "start_date",
+            "type": "date",
+            "description": "First day of the festival."
+          },
+          {
+            "name": "end_date",
+            "type": "date",
+            "description": "Last day of the festival."
+          },
+          {
+            "name": "days",
+            "type": "integer",
+            "description": "Length in days, counting the first and last day. Calculated by DataHub."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "peak-bloom-by-year",
+      "title": "Washington's cherry trees now peak around 29 March, six days earlier than in 1921-1950",
+      "description": "Date of peak bloom of the Tidal Basin's Yoshino cherry trees each spring since 1921. The line is the average of the latest 30 springs, so it starts in 1950.",
+      "resources": [
+        "peak-bloom"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toDate(datum.peak_bloom_date)",
+            "as": "peak"
+          },
+          {
+            "calculate": "utc(2001, utcmonth(datum.peak), utcdate(datum.peak))",
+            "as": "cal"
+          },
+          {
+            "calculate": "utcFormat(datum.peak, '%-d %B %Y')",
+            "as": "peak_text"
+          },
+          {
+            "window": [
+              {
+                "op": "mean",
+                "field": "cal",
+                "as": "avg"
+              },
+              {
+                "op": "count",
+                "as": "n"
+              }
+            ],
+            "sort": [
+              {
+                "field": "yr",
+                "order": "ascending"
+              }
+            ],
+            "frame": [
+              -29,
+              0
+            ]
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last_year"
+              }
+            ]
+          },
+          {
+            "calculate": "utcFormat(datum.avg, '%-d %B')",
+            "as": "avg_text"
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "calculate": "'Each spring'",
+                "as": "series"
+              }
+            ],
+            "mark": {
+              "type": "circle",
+              "size": 34,
+              "opacity": 0.75
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1919,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "cal",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    984355200000,
+                    987811200000
+                  ],
+                  "nice": false,
+                  "zero": false
+                },
+                "axis": {
+                  "title": "Date of peak bloom",
+                  "values": [
+                    984614400000,
+                    985219200000,
+                    985824000000,
+                    986428800000,
+                    987033600000,
+                    987638400000
+                  ],
+                  "labelExpr": "utcFormat(datum.value, '%-d %B')"
+                }
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Each spring",
+                    "Average of the 30 springs up to that year"
+                  ],
+                  "range": [
+                    "#8b929d",
+                    "#111827"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolOpacity": 1,
+                  "labelLimit": 320
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "peak_text",
+                  "title": "Peak bloom"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.n == 30"
+              },
+              {
+                "calculate": "'Average of the 30 springs up to that year'",
+                "as": "series"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.6
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1919,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "avg",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    984355200000,
+                    987811200000
+                  ],
+                  "nice": false,
+                  "zero": false
+                },
+                "axis": {
+                  "title": "Date of peak bloom",
+                  "values": [
+                    984614400000,
+                    985219200000,
+                    985824000000,
+                    986428800000,
+                    987033600000,
+                    987638400000
+                  ],
+                  "labelExpr": "utcFormat(datum.value, '%-d %B')"
+                }
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "title": null,
+                "scale": {
+                  "domain": [
+                    "Each spring",
+                    "Average of the 30 springs up to that year"
+                  ],
+                  "range": [
+                    "#8b929d",
+                    "#111827"
+                  ]
+                },
+                "legend": {
+                  "orient": "top",
+                  "symbolOpacity": 1,
+                  "labelLimit": 320
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "30 springs up to",
+                  "format": "d"
+                },
+                {
+                  "field": "avg_text",
+                  "title": "Average peak bloom"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1950 || datum.yr == datum.last_year"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": {
+                "expr": "datum.yr == 1950 ? 'center' : 'left'"
+              },
+              "dx": {
+                "expr": "datum.yr == 1950 ? 2 : 7"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#111827",
+              "dy": {
+                "expr": "datum.yr == 1950 ? 17 : 0"
+              }
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1919,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "avg",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    984355200000,
+                    987811200000
+                  ],
+                  "nice": false,
+                  "zero": false
+                },
+                "axis": {
+                  "title": "Date of peak bloom",
+                  "values": [
+                    984614400000,
+                    985219200000,
+                    985824000000,
+                    986428800000,
+                    987033600000,
+                    987638400000
+                  ],
+                  "labelExpr": "utcFormat(datum.value, '%-d %B')"
+                }
+              },
+              "text": {
+                "field": "avg_text"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 1990 || datum.yr == 1958"
+              },
+              {
+                "calculate": "(datum.yr == 1990 ? 'Earliest: ' : 'Latest: ') + datum.peak_text",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 8,
+              "fontSize": 12,
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "grid": false
+                },
+                "scale": {
+                  "domainMin": 1919,
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "cal",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    984355200000,
+                    987811200000
+                  ],
+                  "nice": false,
+                  "zero": false
+                },
+                "axis": {
+                  "title": "Date of peak bloom",
+                  "values": [
+                    984614400000,
+                    985219200000,
+                    985824000000,
+                    986428800000,
+                    987033600000,
+                    987638400000
+                  ],
+                  "labelExpr": "utcFormat(datum.value, '%-d %B')"
+                }
+              },
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
